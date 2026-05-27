@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h1>Editar Tarea</h1>
+
+<form action="{{ url_for('bp_tarea.edit', id=tarea.id) }}" method="POST">
+
+    <div class="mb-3">
+
+        <label>Descripción:</label>
+
+        <input type="text"
+               name="descripcion"
+               class="form-control"
+               value="{{ tarea.descripcion }}"
+               required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <input type="checkbox"
+               name="completado"
+               {% if tarea.completado %} checked {% endif %}>
+
+        Completado
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Actualizar
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

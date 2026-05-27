@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h1>Listado de miembros</h1>
+
+<a href="{{ url_for('bp_miembro.create') }}"
+   class="btn btn-success mb-3">
+   Nuevo miembro
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in miembros %}
+
+        <tr>
+
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.email }}</td>
+
+            <td>
+
+                <a href="{{ url_for('bp_miembro.edit', id=item.id) }}"
+                   class="btn btn-warning btn-sm">
+                   Editar
+                </a>
+
+                <a href="{{ url_for('bp_miembro.delete', id=item.id) }}"
+                   class="btn btn-danger btn-sm">
+                   Eliminar
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4">No hay miembros</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
