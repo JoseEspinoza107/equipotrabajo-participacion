@@ -1,9 +1,18 @@
-from flask import request, render_template, redirect, url_for, Blueprint
+from flask import redirect, url_for, Blueprint, render_template
+from flask_login import current_user
 
-from blueprintapp.app import db
-
-bp_core = Blueprint('bp_core',__name__,template_folder='templates')
+bp_core = Blueprint(
+    'bp_core',
+    __name__,
+    template_folder='templates'
+)
 
 @bp_core.route("/")
 def index():
-    return render_template('core/index.html')
+
+    print("AUTENTICADO:", current_user.is_authenticated)
+
+    if not current_user.is_authenticated:
+        return redirect(url_for("auth.login"))
+
+    return render_template("core/index.html")

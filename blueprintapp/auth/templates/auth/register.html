@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro</title>
+</head>
+<body>
+
+    <a href="/">Inicio</a> |
+    <a href="/auth/login">Login</a> |
+    <a href="/auth/register">Register</a>
+
+    <hr>
+
+    <h1>Registro</h1>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Usuario:</label><br>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Contraseña:</label><br>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">
+            Registrar
+        </button>
+
+    </form>
+
+</body>
+</html>
